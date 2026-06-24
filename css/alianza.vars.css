@@ -1,0 +1,19 @@
+/* AUTO-GENERADO desde tokens/tokens.json — no editar a mano */
+:root {
+  /* Brand */
+  --color-navy: #0D1B2A;
+  --color-navy-dark: #08111C;
+  --color-navy-mid: #1B263B;
+  --color-accent: #3A86FF;
+  --color-accent-soft: #B5D4F4;
+  /* Neutral */
+  --color-white: #FFFFFF;
+  --color-bg-soft: #F4F6FA;
+  --color-border: #E1E5EC;
+  --color-text: #0D1B2A;
+  --color-text-mute: #5A6678;
+  /* Feedback */
+  --color-success: #1D9E75;
+  --color-warning: #F2A623;
+  --color-danger: #D85A30;
+}

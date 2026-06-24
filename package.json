@@ -1,0 +1,11 @@
+{
+  "name": "@alianza/design-system",
+  "version": "1.0.0",
+  "description": "Sistema de colores y estilo de Alianza — fuente unica de verdad para todas las webs.",
+  "main": "tailwind/preset.js",
+  "files": ["tokens", "css", "tailwind"],
+  "scripts": {
+    "build": "node build.js"
+  },
+  "private": true
+}
