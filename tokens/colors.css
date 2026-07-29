@@ -1,0 +1,70 @@
+/* ============================================================
+   ALIANZA — Color tokens
+   Paleta sobria/premium. La superficie es BLANCO (el aire es lujo).
+   El color aplicado se reparte con bisturí:
+     Azul  #0033B4  → ancla ~55%  · confianza/autoridad, manda siempre
+     Negro #000000  → ~25%        · elegancia, titulares
+     Naranja #E55F1C → ~10%       · CTAs y un acento puntual
+     Violeta #6719DF → ~7%        · innovación/visión, toque mínimo
+     Gris  #DBDBDB  → ~3%         · líneas, bordes, estructura
+   Regla: nada de bloques enormes saturados. Lo estridente se lee barato.
+   ============================================================ */
+
+:root {
+  /* --- Marca (base) --- */
+  --color-azul:        #0033B4;  /* ancla — confianza, autoridad */
+  --color-azul-deep:   #002A92;  /* hover / presión sobre azul */
+  --color-azul-soft:   #E6EBF8;  /* fondo de acento azul, badges suaves */
+  --color-negro:       #000000;  /* titulares, elegancia */
+  --color-naranja:     #E55F1C;  /* CTA — uso quirúrgico */
+  --color-naranja-deep:#C44E13;  /* hover / presión sobre naranja */
+  --color-naranja-soft:#FBEAE0;  /* fondo de acento naranja, muy puntual */
+  --color-violeta:     #6719DF;  /* innovación/visión — acento mínimo */
+  --color-violeta-deep:#560FC0;  /* hover sobre violeta */
+  --color-violeta-soft:#EEE7FB;  /* fondo de acento violeta */
+
+  /* --- Neutrales --- */
+  --color-blanco:      #FFFFFF;  /* superficie dominante */
+  --color-casi-blanco: #FAFAFB;  /* secciones, lienzo sutil */
+  --color-humo:        #F4F5F7;  /* superficies elevadas suaves */
+  --color-gris:        #DBDBDB;  /* líneas, bordes, estructura */
+  --color-gris-linea:  #ECECEE;  /* borde aún más sutil */
+  --color-gris-texto:  #6B7280;  /* texto secundario / muted */
+  --color-gris-tenue:  #9AA1AC;  /* placeholders, texto deshabilitado */
+
+  /* --- Semánticos (feedback) — derivados de la paleta --- */
+  --color-exito:       #128A5E;  /* ganado / éxito */
+  --color-exito-soft:  #E2F2EC;
+  --color-atencion:    #E55F1C;  /* atención = naranja de marca */
+  --color-error:       #C0392B;  /* perdido / error */
+  --color-error-soft:  #F8E6E3;
+
+  /* ----------------------------------------------------------
+     ALIAS SEMÁNTICOS — usar estos en componentes
+     ---------------------------------------------------------- */
+  --surface-page:      var(--color-blanco);
+  --surface-canvas:    var(--color-casi-blanco);
+  --surface-raised:    var(--color-humo);
+  --surface-inverse:   var(--color-negro);
+  --surface-brand:     var(--color-azul);
+
+  --text-strong:       var(--color-negro);
+  --text-body:         #1A1A1F;
+  --text-muted:        var(--color-gris-texto);
+  --text-faint:        var(--color-gris-tenue);
+  --text-on-brand:     var(--color-blanco);
+  --text-on-dark:      var(--color-blanco);
+  --text-link:         var(--color-azul);
+
+  --border-subtle:     var(--color-gris-linea);
+  --border-default:    var(--color-gris);
+  --border-strong:     #C2C2C8;
+  --border-brand:      var(--color-azul);
+
+  --action-primary:    var(--color-naranja);     /* CTA */
+  --action-primary-hover: var(--color-naranja-deep);
+  --action-anchor:     var(--color-azul);         /* botón azul, ancla */
+  --action-anchor-hover: var(--color-azul-deep);
+
+  --focus-ring:        var(--color-azul);
+}

@@ -1,0 +1,8 @@
+/* ============================================================
+   ALIANZA — Mulish (versión portable)
+   La web self-hostea los .ttf en assets/fonts/. Para un proyecto
+   nuevo, esta versión trae la familia completa desde Google Fonts.
+   Si querés self-hostear igual que la web, reemplazá este @import
+   por los @font-face apuntando a tus .ttf (ver README).
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..900;1,300..900&display=swap');

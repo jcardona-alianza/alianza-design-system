@@ -1,0 +1,53 @@
+/* ============================================================
+   ALIANZA — Typography tokens
+   Mulish en toda la familia. Contraste fuerte de pesos:
+   Light/Regular para display grande; Black sólo para énfasis puntual.
+   Nunca condensar, estirar ni alterar la tipo.
+   ============================================================ */
+
+:root {
+  --font-sans: "Mulish", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
+
+  /* Pesos */
+  --fw-extralight: 200; /* @kind font */
+  --fw-light:      300; /* @kind font */
+  --fw-regular:    400; /* @kind font */
+  --fw-medium:     500; /* @kind font */
+  --fw-semibold:   600; /* @kind font */
+  --fw-bold:       700; /* @kind font */
+  --fw-extrabold:  800; /* @kind font */
+  --fw-black:      900; /* @kind font */
+
+  /* Escala tipográfica — modular, contenida */
+  --fs-2xs:   0.6875rem; /* 11px — etiquetas legales */
+  --fs-xs:    0.75rem;   /* 12px — caption, overline */
+  --fs-sm:    0.875rem;  /* 14px — UI, metadatos */
+  --fs-base:  1rem;      /* 16px — cuerpo */
+  --fs-md:    1.125rem;  /* 18px — cuerpo destacado */
+  --fs-lg:    1.375rem;  /* 22px — subtítulo */
+  --fs-xl:    1.75rem;   /* 28px — H4 */
+  --fs-2xl:   2.25rem;   /* 36px — H3 */
+  --fs-3xl:   3rem;      /* 48px — H2 */
+  --fs-4xl:   4rem;      /* 64px — H1 display */
+  --fs-5xl:   5.5rem;    /* 88px — hero display */
+
+  /* Interlínea */
+  --lh-tight:   1.04;  /* @kind font */
+  --lh-snug:    1.18;  /* @kind font */
+  --lh-normal:  1.5;   /* @kind font */
+  --lh-relaxed: 1.65;  /* @kind font */
+
+  /* Tracking — display grande va ligeramente negativo */
+  --tracking-tight:  -0.02em; /* @kind font */
+  --tracking-snug:   -0.01em; /* @kind font */
+  --tracking-normal: 0;       /* @kind font */
+  --tracking-wide:   0.08em;  /* @kind font */
+
+  /* ---- Roles semánticos ---- */
+  --type-display-weight: var(--fw-light);   /* @kind font */
+  --type-heading-weight: var(--fw-bold);    /* @kind font */
+  --type-body-weight:    var(--fw-regular); /* @kind font */
+  --type-emphasis-weight:var(--fw-black);   /* @kind font */
+  --type-overline-weight:var(--fw-semibold);/* @kind font */
+}

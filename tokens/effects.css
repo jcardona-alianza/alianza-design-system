@@ -1,0 +1,37 @@
+/* ============================================================
+   ALIANZA — Effects: radios, sombras, bordes, transiciones
+   Detalle fino. Sombras suaves y bajas (nada dramático).
+   Esquinas contenidas: lo redondeado excesivo se lee informal.
+   ============================================================ */
+
+:root {
+  /* Radios — contenidos */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-xl:   28px;
+  --radius-pill: 999px;
+
+  /* Sombras — bajas, frías sobre azul-negro, premium */
+  --shadow-xs: 0 1px 2px rgba(0, 18, 64, 0.05);
+  --shadow-sm: 0 2px 8px rgba(0, 18, 64, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 18, 64, 0.08);
+  --shadow-lg: 0 18px 48px rgba(0, 18, 64, 0.10);
+  --shadow-xl: 0 30px 80px rgba(0, 18, 64, 0.14);
+
+  /* Anillo de foco accesible */
+  --ring-focus: 0 0 0 3px rgba(0, 51, 180, 0.28);
+
+  /* Bordes */
+  --border-hairline: 1px solid var(--border-subtle); /* @kind other */
+  --border-thin:     1px solid var(--border-default); /* @kind other */
+
+  /* Transiciones — microinteracciones sutiles */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-in-out:cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --dur-fast:   120ms; /* @kind other */
+  --dur-base:   200ms; /* @kind other */
+  --dur-slow:   320ms; /* @kind other */
+  --transition-base: all var(--dur-base) var(--ease-out); /* @kind other */
+}

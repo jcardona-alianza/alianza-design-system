@@ -1,31 +1,46 @@
 # Alianza Design System
 
-Fuente única de verdad de la identidad visual de Alianza (colores, tipografía, radios, sombras, espaciado). Cualquier web nueva toma la marca desde acá; si un color cambia, se cambia en un solo lugar.
+Identidad de Alianza como sistema portable. Alineado al **Manual de Marca 2023** (Bigsur Branding) y espejo de los tokens que usa la web de producto (`prototipo-web-alianza/_ds`). Una sola fuente de verdad para cualquier web nueva.
 
 ## Estructura
 
 ```
 alianza-design-system/
-├── tokens/tokens.json     ← FUENTE DE VERDAD. Editar solo acá.
-├── css/alianza.css        ← variables CSS + botones de marca listos
-├── tailwind/preset.js     ← preset para proyectos con Tailwind
-├── build.js               ← regenera el CSS de variables desde el JSON
-├── preview.html           ← muestra visual de toda la paleta
+├── DESIGN.md              ← fuente de verdad (marca + tokens + por qué). Para Claude Design y humanos.
+├── tokens/
+│   ├── tokens.json        ← tokens legibles por máquina
+│   ├── colors.css         ← variables CSS de color (espejo de la web)
+│   ├── typography.css     ← familia, pesos, escala, interlínea, tracking
+│   ├── fonts.css          ← Mulish (Google Fonts; ver nota de self-host)
+│   ├── spacing.css        ← escala de 4px, gutters, contenedores
+│   ├── effects.css        ← radios, sombras, foco, transiciones
+│   └── base.css           ← reset mínimo + defaults de marca
+├── tailwind/preset.js     ← preset de Tailwind
+├── preview.html           ← muestra visual de la paleta
 └── package.json
 ```
 
-## Cómo usarlo según el proyecto
+## Paleta (oficial)
 
-**Web en HTML/CSS plano**
+Azul `#0033B4` (ancla) · Violeta `#6719DF` · Naranja `#E55F1C` (CTA) · Negro `#000000` · Gris `#DBDBDB`. Superficie blanca dominante; color aplicado con bisturí. Tipografía **Mulish** (200–900).
+
+## Uso
+
+**HTML/CSS plano** — importá los tokens (en este orden) y usá las variables:
 ```html
-<link rel="stylesheet" href="ruta/alianza.css">
+<link rel="stylesheet" href="tokens/fonts.css">
+<link rel="stylesheet" href="tokens/colors.css">
+<link rel="stylesheet" href="tokens/typography.css">
+<link rel="stylesheet" href="tokens/spacing.css">
+<link rel="stylesheet" href="tokens/effects.css">
+<link rel="stylesheet" href="tokens/base.css">
 ```
 ```css
-.hero { background: var(--color-navy); color: var(--color-white); }
-.cta  { color: var(--color-accent); }
+.hero { background: var(--surface-brand); color: var(--text-on-brand); }
+.cta  { background: var(--action-primary); }   /* naranja */
 ```
 
-**Proyecto con Tailwind (React, Next, Astro, etc.)**
+**Tailwind**
 ```js
 // tailwind.config.js
 module.exports = {
@@ -33,60 +48,13 @@ module.exports = {
   content: ['./src/**/*.{html,js,jsx,ts,tsx}'],
 };
 ```
-```html
-<button class="bg-accent text-white rounded-md shadow-md">Agendar</button>
-```
 
-**Como paquete compartido entre varias webs**
-Publicalo en el registro privado de tu org (o instalalo desde el repo de GitHub):
-```bash
-npm install github:TU_ORG/alianza-design-system
-```
+**Claude Design** — importá el repo (Import → From GitHub) o subí el `DESIGN.md`. Con eso construye on-brand y autocorrige contra el sistema.
 
-## Cargar la tipografía (Mulish)
+## Tipografía: Google Fonts vs self-host
 
-El sistema define `Mulish` como familia de marca, pero la web tiene que **cargar la fuente**. Agregá esto en el `<head>` (o el equivalente en tu framework):
+`tokens/fonts.css` trae Mulish desde Google Fonts (portable, funciona en cualquier lado). La web self-hostea los `.ttf` en `assets/fonts/`. Si querés replicar eso exactamente, reemplazá el `@import` de `fonts.css` por los `@font-face` apuntando a tus archivos.
 
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-```
+## Nota de alineación
 
-En Next.js conviene usar `next/font/google` con `Mulish` para mejor performance.
-
-## Editar la marca
-
-1. Cambiá el valor en `tokens/tokens.json`.
-2. Corré `node build.js` para regenerar `css/alianza.vars.css`.
-3. Actualizá el preset de Tailwind si agregaste/quitaste colores.
-4. Commit + push. Las webs que apuntan al repo heredan el cambio.
-
-## Paleta
-
-| Token            | Hex       | Uso                          |
-|------------------|-----------|------------------------------|
-| navy             | `#0D1B2A` | Fondos dominantes, sidebar   |
-| navy-dark        | `#08111C` | Hover / headers              |
-| navy-mid         | `#1B263B` | Superficies elevadas         |
-| accent           | `#3A86FF` | CTAs, links, foco            |
-| accent-soft      | `#B5D4F4` | Fondos de acento, badges     |
-| bg-soft          | `#F4F6FA` | Secciones                    |
-| border           | `#E1E5EC` | Bordes sutiles               |
-| text / ink       | `#0D1B2A` | Texto principal              |
-| text-mute        | `#5A6678` | Texto secundario             |
-| success          | `#1D9E75` | Éxito / ganado               |
-| warning          | `#F2A623` | Atención                     |
-| danger           | `#D85A30` | Error / perdido              |
-
-## Primer push a GitHub
-
-```bash
-cd alianza-design-system
-git init
-git add .
-git commit -m "Alianza design system v1.0.0"
-git branch -M main
-git remote add origin git@github.com:TU_ORG/alianza-design-system.git
-git push -u origin main
-```
+La v1 de este repo usaba por error la paleta de la interfaz del CRM (navy + azul suave). La v2 corrige a la paleta **oficial** del manual y a los tokens reales de la web.
